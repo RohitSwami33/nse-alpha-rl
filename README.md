@@ -189,6 +189,28 @@ nse-alpha-rl/
 
 ---
 
+## Public Datasets (Kaggle)
+
+All core raw and processed datasets used across `M1–M8` are published publicly on Kaggle (`roronoazoro3008/*`):
+
+| Dataset | Contents | Size (Compressed) | Kaggle Link |
+|---|---|---|---|
+| **Unified Step-1 Panel (`step1-panel`)** | `4,382,424 × 34` chronological panel (`train <= 2024`, `val 2025`, `test >= 2026`) + train-only scalers | `240 MB` | [roronoazoro3008/step1-panel](https://www.kaggle.com/datasets/roronoazoro3008/step1-panel) |
+| **Calibrated Hourly Prices (`m1-prices-hourly`)** | 3-source calibrated NSE hourly OHLCV (`501` symbols, `2021–2026`) | `110 MB` | [roronoazoro3008/m1-prices-hourly](https://www.kaggle.com/datasets/roronoazoro3008/m1-prices-hourly) |
+| **NSE Announcements (`m1-announcements`)** | `161,575` deduplicated corporate filings (`2021–2026`, IST timestamps) | `12 MB` | [roronoazoro3008/m1-announcements](https://www.kaggle.com/datasets/roronoazoro3008/m1-announcements) |
+| **Indian Market News (`m1-news-et-gnews`)** | `345,991` Economic Times + `41,761` Google News RSS backfill headlines | `40 MB` | [roronoazoro3008/m1-news-et-gnews](https://www.kaggle.com/datasets/roronoazoro3008/m1-news-et-gnews) |
+| **GDELT Global Macro (`gdelt-macro-2021-2026`)** | `27.1M` GDELT `gdeltv2` events rolled into 48h IST macro indicators | `2.2 GB` | [roronoazoro3008/gdelt-macro-2021-2026](https://www.kaggle.com/datasets/roronoazoro3008/gdelt-macro-2021-2026) |
+| **Scored News Items (`m2-news-scored`)** | `548,710` items scored with `Laya` & `FinBERT` | `34 MB` | [roronoazoro3008/m2-news-scored](https://www.kaggle.com/datasets/roronoazoro3008/m2-news-scored) |
+| **M3 LightGBM Baseline (`m3-baseline-c-results`)** | Baseline Run-C predictions & benchmark JSON | `38 MB` | [roronoazoro3008/m3-baseline-c-results](https://www.kaggle.com/datasets/roronoazoro3008/m3-baseline-c-results) |
+
+Quick download into `data/kaggle/` via Kaggle CLI:
+
+```bash
+kaggle datasets download -d roronoazoro3008/step1-panel -p data/kaggle/step1_panel_out --unzip
+```
+
+---
+
 ## Reproducing Benchmarks Locally
 
 ```bash
@@ -197,20 +219,33 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Configure broker credentials (only needed for Phase-1 Shoonya data downloads)
+# 2. Download step1-panel (required for Stage-1/Stage-2 training & backtests)
+kaggle datasets download -d roronoazoro3008/step1-panel -p data/kaggle/step1_panel_out --unzip
+
+# 3. Optional: configure broker credentials only if pulling fresh Shoonya data
 cp configs/credentials.example.yml configs/credentials.yml
 
-# 3. Train/evaluate 64-bar suite & Kronos-small (on CUDA or Apple MPS)
+# 4. Train/evaluate 64-bar suite & Kronos-small (on CUDA or Apple MPS; downloads NeoQuasar/Kronos-small from HF)
 python -m src.models.train_64bar_suite
 python -m src.models.train_kronos_b5_mps --epochs-post 4
 
-# 4. Run strict liquid benchmark (<= 2 trades/day, Turn >= ₹2 Cr, 1L+1S)
+# 5. Run strict liquid benchmark (<= 2 trades/day, Turn >= ₹2 Cr, 1L+1S)
 python -m src.rl.final_liquid_benchmark
 
-# 5. Run zero-lookahead walk-forward evolution & Freestyle 6-mode GRPO (Shoonya ₹0 charges)
+# 6. Run zero-lookahead walk-forward evolution & Freestyle 6-mode GRPO (Shoonya ₹0 charges)
 python -m src.rl.rolling_oos_evolution
 python -m src.rl.rolling_freestyle_grpo
 ```
+
+---
+
+## License & Mandatory Attribution
+
+This repository—including all source code, architectures, distilled weights in [`deploy/artifacts/`](deploy/artifacts), and models trained or derived from this pipeline—is released under the **[Modified MIT License (With Mandatory Attribution)](LICENSE)**.
+
+If you use, reference, fork, fine-tune, or build upon this project or any of its models in research, open-source repositories, or commercial products, **you must credit the creator and link this project**:
+
+> **Attribution:** *Built upon / referenced from **NSE Alpha RL** (`https://github.com/RohitSwami33/nse-alpha-rl`) by **Rohit Swami**.*
 
 ---
 

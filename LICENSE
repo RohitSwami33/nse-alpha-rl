@@ -1,0 +1,41 @@
+Modified MIT License (With Mandatory Attribution)
+
+Copyright (c) 2026 Rohit Swami
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, associated documentation files, configuration templates,
+and trained model weights, distilled artifacts, or policy checkpoints
+(collectively, the "Software and Models"), to deal in the Software and Models
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software and Models, and to permit persons to whom the Software and Models are
+furnished to do so, subject to the following conditions:
+
+1. Notice Preservation:
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software and Models.
+
+2. Mandatory Project & Creator Attribution:
+   If any portion of the Software, architecture, benchmarks, or trained/distilled
+   Models (including derivative, fine-tuned, or distilled models trained on or
+   initialized from this repository) is used, referenced, adapted, benchmarked,
+   or redistributed in any public, academic, research, or commercial project,
+   product, publication, or repository, you MUST include clear and prominent
+   attribution crediting:
+
+     - Creator: Rohit Swami
+     - Project: nse-alpha-rl (https://github.com/RohitSwami33/nse-alpha-rl)
+
+   Attribution must appear in at least one directly visible location such as
+   the derivative project's README, model card, documentation, about page, or
+   references/acknowledgements section.
+
+3. Financial Disclaimer & Warranty Exclusion:
+   THE SOFTWARE AND MODELS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES, TRADING LOSSES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE AND MODELS OR THE USE OR OTHER DEALINGS IN THE SOFTWARE AND MODELS.
+   Nothing in this repository constitutes financial, investment, or trading advice.
