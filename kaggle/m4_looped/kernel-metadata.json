@@ -1,0 +1,11 @@
+{
+  "id": "roronoazoro3008/m4-looped-v2",
+  "title": "M4 looped v2",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": ["roronoazoro3008/step1-panel"]
+}

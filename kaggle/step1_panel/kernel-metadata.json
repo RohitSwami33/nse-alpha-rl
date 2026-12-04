@@ -1,0 +1,16 @@
+{
+  "id": "roronoazoro3008/step1-panel-features",
+  "title": "Step1 panel features",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "roronoazoro3008/m1-prices-hourly",
+    "roronoazoro3008/m2-news-scored",
+    "roronoazoro3008/m1-news-et-gnews",
+    "roronoazoro3008/gdelt-macro-2021-2026"
+  ]
+}

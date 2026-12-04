@@ -1,0 +1,11 @@
+{
+  "id": "roronoazoro3008/mktnews-s3",
+  "title": "Mktnews s3",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["abhiaero/economic-times-headlines-india-2022-to-2025"]
+}

@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+
+# Secrets & local broker/API auth
+configs/credentials.yml
+configs/*session*
+configs/*.json
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+
+# Large data, caches, checkpoints, and runtime logs
+data/
+deploy/logs/
+*.parquet
+*.log
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.zip
+*.tar.gz
+*.npz
+!deploy/artifacts/*.npz

@@ -1,0 +1,14 @@
+{
+  "id": "roronoazoro3008/m5-rl-on-gbdt-preds",
+  "title": "M5 RL on GBDT preds",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "roronoazoro3008/step1-panel",
+    "roronoazoro3008/m3-baseline-c-results"
+  ]
+}

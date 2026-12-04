@@ -1,0 +1,15 @@
+{
+  "id": "roronoazoro3008/m2-news-sentiment-scoring",
+  "title": "M2 news sentiment scoring",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "roronoazoro3008/m1-announcements",
+    "roronoazoro3008/m1-news-et-gnews",
+    "roronoazoro3008/m1-prices-hourly"
+  ]
+}

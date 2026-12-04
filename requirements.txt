@@ -1,0 +1,7 @@
+NorenRestApiPy
+websocket-client
+pyotp
+pandas
+pyarrow
+pyyaml
+requests

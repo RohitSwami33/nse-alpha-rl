@@ -1,0 +1,13 @@
+{
+  "id": "roronoazoro3008/stock-gdelt-macro-pull",
+  "title": "Stock GDELT Macro Pull",
+  "code_file": "gdelt_macro.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
